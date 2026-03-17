@@ -4,44 +4,82 @@
   if (document.getElementById("tradera-optimizer-panel")) return;
 
   function extractListingData() {
+    // Title: h1 with data-verify-test-item-title or just the first h1
     const title =
+      document.querySelector('h1[data-verify-test-item-title]')?.textContent?.trim() ||
       document.querySelector("h1")?.textContent?.trim() ||
-      document.querySelector('[data-testid="item-title"]')?.textContent?.trim() ||
       "";
 
-    const priceEl =
-      document.querySelector('[data-testid="current-price"]') ||
-      document.querySelector('[class*="Price"]') ||
-      document.querySelector('[class*="price"]');
-    const currentPrice = priceEl?.textContent?.trim() || "";
+    // Price: find "Köp nu X kr", "X kr med köparskydd", or auction current bid
+    const allButtons = Array.from(document.querySelectorAll("button"));
+    const buyNowBtn = allButtons.find((b) => b.textContent.includes("Köp nu"));
+    const buyerProtBtn = allButtons.find((b) => b.textContent.includes("köparskydd"));
+    const bidBtn = allButtons.find((b) => b.textContent.includes("Lägg bud"));
+    let currentPrice = "";
+    let isAuction = !!bidBtn;
 
-    const descriptionEl =
-      document.querySelector('[data-testid="item-description"]') ||
-      document.querySelector('[class*="description"]') ||
-      document.querySelector('[class*="Description"]');
-    const description = descriptionEl?.textContent?.trim().slice(0, 500) || "";
+    if (buyNowBtn) {
+      const match = buyNowBtn.textContent.match(/([\d\s]+)\s*kr/);
+      currentPrice = match ? match[1].trim() + " kr" : buyNowBtn.textContent.trim();
+    } else if (buyerProtBtn) {
+      const match = buyerProtBtn.textContent.match(/([\d\s]+)\s*kr/);
+      currentPrice = match ? match[1].trim() + " kr" : "";
+    }
+    // For auctions, also try to find current highest bid
+    if (isAuction && !currentPrice) {
+      const priceEls = allButtons.filter((b) => b.textContent.match(/[\d\s]+\s*kr/) && !b.textContent.includes("Frakt"));
+      if (priceEls.length) {
+        const match = priceEls[0].textContent.match(/([\d\s]+)\s*kr/);
+        currentPrice = match ? match[1].trim() + " kr (bud)" : "";
+      }
+    }
 
-    const breadcrumbs = document.querySelectorAll('[class*="breadcrumb"] a, nav a');
-    const category = breadcrumbs.length > 1
-      ? breadcrumbs[breadcrumbs.length - 1]?.textContent?.trim()
-      : "";
+    // Description: find h4 "Beskrivning" and get parent's text content
+    const allH4 = Array.from(document.querySelectorAll("h4"));
+    const descHeading = allH4.find((h) => h.textContent.includes("Beskrivning"));
+    let description = "";
+    if (descHeading) {
+      const parentDiv = descHeading.parentElement;
+      if (parentDiv) {
+        description = parentDiv.textContent
+          .replace("Beskrivning", "")
+          .replace("...Visa mer", "")
+          .trim()
+          .slice(0, 500);
+      }
+    }
 
-    const images = document.querySelectorAll(
-      '[class*="gallery"] img, [class*="image"] img, [data-testid*="image"] img'
+    // Category: breadcrumb navigation links
+    const breadcrumbNav = document.querySelector('nav[aria-label*="rödsmul"], nav[aria-label*="Brödsmul"]');
+    let category = "";
+    if (breadcrumbNav) {
+      const links = breadcrumbNav.querySelectorAll("a");
+      if (links.length >= 2) {
+        // Second-to-last is the main category
+        category = links[links.length - 1]?.textContent
+          ?.replace("Gå till ", "")
+          ?.replace("Nuvarande sida: ", "")
+          ?.trim() || "";
+      }
+    }
+
+    // Images: count carousel thumbnails
+    const thumbnails = document.querySelectorAll('[class*="arusell"] button, [class*="gallery"] img, [class*="thumbnail"] img');
+    const imageCount = thumbnails.length || 0;
+
+    // Seller: link inside seller section (contains rating like "5.0")
+    const sellerLinks = Array.from(document.querySelectorAll("a"));
+    const sellerLink = sellerLinks.find(
+      (a) => a.textContent.match(/\d\.\d/) && a.href?.includes("member")
     );
-
-    const sellerEl =
-      document.querySelector('[data-testid="seller-name"]') ||
-      document.querySelector('[class*="seller"] a') ||
-      document.querySelector('[class*="Seller"] a');
-    const seller = sellerEl?.textContent?.trim() || "";
+    const seller = sellerLink?.textContent?.trim()?.split("\n")?.[0] || "";
 
     return {
       title,
       currentPrice,
       description,
       category,
-      imageCount: images.length,
+      imageCount,
       seller,
     };
   }
