@@ -1,0 +1,12 @@
+{
+  "name": "tradera-optimizer-api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "openai": "^4.80.0"
+  }
+}

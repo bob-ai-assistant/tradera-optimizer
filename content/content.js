@@ -201,9 +201,9 @@
         }
         if (!response?.success) {
           const errorMessages = {
-            NO_API_KEY: "Ingen API-nyckel konfigurerad. Klicka på tilläggsikonen för att ange din OpenAI API-nyckel.",
+            NO_API_KEY: "Tjänsten är inte tillgänglig just nu. Försök igen senare.",
             INVALID_API_KEY: "Ogiltig API-nyckel. Kontrollera din nyckel i inställningarna.",
-            RATE_LIMIT: "För många förfrågningar. Vänta en stund och försök igen.",
+            RATE_LIMIT: "Du har nått din dagliga gräns (5 analyser/dag). Uppgradera till Pro för obegränsat!",
           };
           showError(panel, errorMessages[response?.error] || response?.error || "Ett oväntat fel uppstod.");
           return;

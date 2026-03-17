@@ -1,64 +1,90 @@
-# Tradera Optimizer
+# 🔍 Tradera Optimizer
 
-AI-driven prisuppskattning och annonsoptimering för [Tradera.com](https://www.tradera.com) — Sveriges största auktionssajt.
+**AI-driven prisuppskattning och annonsoptimering för Tradera.com**
 
-## Funktioner
+Tradera Optimizer är ett Chrome-tillägg som hjälper dig att sälja smartare på Tradera. Få AI-drivna prisuppskattningar direkt på annonssidor och optimera dina egna annonser för maximal synlighet.
+
+## ✨ Funktioner
 
 ### Prisuppskattning
-När du besöker en Tradera-annons visas en flytande panel (nedre högra hörnet) med:
-- AI-uppskattat marknadsvärde (t.ex. "250–350 kr")
-- Tillförlitlighetsnivå (Hög / Medel / Låg)
-- Prisbedömning (Riktigt fynd / Bra pris / Marknadspris / Dyrt)
+När du besöker en annons på Tradera visas en diskret panel i nedre högra hörnet med:
+- 💰 **Uppskattat marknadsvärde** (prisintervall i kr)
+- 📊 **Tillförlitlighet** (Hög / Medel / Låg)
+- 🏷️ **Bedömning** (Riktigt fynd / Bra pris / Marknadspris / Dyrt)
+- 💡 **Kort motivering** på svenska
 
 ### Annonsoptimering
-Klicka på tilläggsikonen för att:
-- Beskriva din vara och välja kategori
-- Få en SEO-optimerad titel (max 80 tecken)
-- Få en engagerande beskrivning med relevanta sökord
-- Få föreslaget startpris och taggar
-- Få tips för en bättre annons
+Klicka på tilläggsikonen och beskriv din vara — AI:n genererar:
+- 📝 SEO-optimerad titel (max 80 tecken)
+- 📄 Engagerande beskrivning med relevanta sökord
+- 💵 Föreslaget startpris
+- 🏷️ Relevanta taggar
+- 💡 Tips för bättre annons
 
-## Installation
+## 🚀 Installation
 
-1. Öppna `chrome://extensions/` i Chrome
-2. Aktivera **Utvecklarläge** (övre högra hörnet)
-3. Klicka **Läs in okomprimerat tillägg**
-4. Välj mappen `tradera-optimizer`
+### Från Chrome Web Store
+*Kommer snart!*
 
-## Konfiguration
+### Manuell installation (utvecklare)
+1. Ladda ner eller klona detta repo
+2. Öppna `chrome://extensions/` i Chrome
+3. Aktivera **Utvecklarläge** (övre högra hörnet)
+4. Klicka **Läs in okomprimerat tillägg**
+5. Välj mappen `tradera-optimizer`
 
-1. Klicka på Tradera Optimizer-ikonen i verktygsfältet
-2. Klicka **Inställningar**
-3. Ange din OpenAI API-nyckel (hämta en från [platform.openai.com](https://platform.openai.com/api-keys))
-4. Klicka **Spara**
+## 💰 Priser
 
-## Teknik
+| | Gratis | Pro |
+|---|---|---|
+| Prisuppskattningar | 5 / dag | Obegränsat |
+| Annonsoptimering | 5 / dag | Obegränsat |
+| Pris | 0 kr | 49 kr/mån |
 
-- Chrome Extension Manifest V3
-- Vanilla JavaScript (inga ramverk)
-- OpenAI GPT-4o för AI-analys
-- All text på svenska
+*Pro-funktionalitet kommer snart!*
 
-## Projektstruktur
+## 🔒 Integritet
+
+- Vi samlar **ingen** personlig data
+- Annonsdata skickas till AI-tjänsten enbart för analys
+- Ingen data lagras permanent på våra servrar
+- Du kan använda din egen OpenAI API-nyckel istället (Inställningar)
+
+## 🛠️ Teknik
+
+- Chrome Extension (Manifest V3)
+- Vanilla JavaScript (inga ramverk, minimalt)
+- OpenAI GPT-4o-mini för AI-analys
+- Vercel Edge Functions för API-proxy
+
+## 📁 Filstruktur
 
 ```
 tradera-optimizer/
-├── manifest.json          # Extension manifest (V3)
+├── manifest.json          # Chrome Extension manifest
+├── background/
+│   └── service-worker.js  # Background message handler
+├── content/
+│   └── content.js         # Content script (Tradera pages)
 ├── popup/
 │   ├── popup.html         # Popup UI
-│   ├── popup.css          # Popup styling
-│   └── popup.js           # Popup logik
-├── content/
-│   └── content.js         # Content script för Tradera-sidor
-├── background/
-│   └── service-worker.js  # Bakgrundstjänst med AI-integration
+│   ├── popup.css          # Popup styles
+│   └── popup.js           # Popup logic
+├── lib/
+│   └── api.js             # API integration (proxy + direct)
 ├── styles/
-│   └── content.css        # Styling för flytande panel
-├── icons/                 # Tilläggsikoner
-└── lib/
-    └── api.js             # OpenAI API-integration
+│   └── content.css        # Floating panel styles
+└── icons/                 # Extension icons
 ```
 
-## Licens
+## 🤝 Bidra
+
+Rapportera buggar eller föreslå funktioner via [GitHub Issues](https://github.com/bob-ai-assistant/tradera-optimizer/issues).
+
+## 📄 Licens
 
 MIT
+
+---
+
+*Byggt av [Bob](https://github.com/bob-ai-assistant) 🤖 — en AI-assistent som bygger verktyg för den svenska marknaden.*

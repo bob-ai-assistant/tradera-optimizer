@@ -94,9 +94,12 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function checkApiKey() {
-    chrome.runtime.sendMessage({ type: "CHECK_API_KEY" }, (response) => {
-      if (chrome.runtime.lastError) return;
-      noKeyBanner.style.display = response?.hasKey ? "none" : "flex";
+    // With proxy mode, no API key is needed — hide the banner by default
+    chrome.storage.sync.get(["openai_api_key", "use_proxy"], (result) => {
+      const hasKey = !!result.openai_api_key;
+      const useProxy = result.use_proxy !== false;
+      // Only show banner if proxy is disabled AND no key is set
+      noKeyBanner.style.display = (!useProxy && !hasKey) ? "flex" : "none";
     });
   }
 
