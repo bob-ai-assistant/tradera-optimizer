@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+  <title>Tradera Optimizer</title>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>&#128269; Tradera Optimizer</h1>
+      <p class="subtitle">AI-driven annonsoptimering</p>
+    </header>
+
+    <!-- Settings panel -->
+    <div id="settings-panel" style="display:none">
+      <div class="settings-card">
+        <h2>Inställningar</h2>
+        <label for="api-key-input">OpenAI API-nyckel</label>
+        <input type="password" id="api-key-input" placeholder="sk-..." autocomplete="off">
+        <p class="hint">Du behöver en API-nyckel från <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com</a></p>
+        <div class="settings-buttons">
+          <button id="save-key-btn" class="btn btn-primary">Spara</button>
+          <button id="back-btn" class="btn btn-secondary">Tillbaka</button>
+        </div>
+        <div id="key-status" class="status-msg" style="display:none"></div>
+      </div>
+    </div>
+
+    <!-- Main panel -->
+    <div id="main-panel">
+      <div id="no-key-banner" class="banner banner-warning" style="display:none">
+        <p>Ingen API-nyckel konfigurerad.</p>
+        <button id="setup-key-btn" class="btn btn-small">Konfigurera</button>
+      </div>
+
+      <div class="form-section">
+        <label for="item-description">Beskriv din vara</label>
+        <textarea id="item-description" rows="4" placeholder="T.ex. 'iPhone 13 Pro 128GB, gott skick, inga repor, laddare medföljer'"></textarea>
+
+        <label for="category-select">Kategori</label>
+        <select id="category-select">
+          <option value="">Välj kategori (valfritt)</option>
+          <option value="Elektronik">Elektronik</option>
+          <option value="Kläder">Kläder</option>
+          <option value="Möbler">Möbler</option>
+          <option value="Samlarprylar">Samlarprylar</option>
+          <option value="Sport">Sport</option>
+          <option value="Leksaker">Leksaker</option>
+          <option value="Övrigt">Övrigt</option>
+        </select>
+
+        <button id="optimize-btn" class="btn btn-primary btn-full">Optimera annons</button>
+      </div>
+
+      <!-- Loading -->
+      <div id="loading" class="loading" style="display:none">
+        <div class="spinner"></div>
+        <p>Optimerar din annons...</p>
+      </div>
+
+      <!-- Error -->
+      <div id="error-msg" class="banner banner-error" style="display:none"></div>
+
+      <!-- Results -->
+      <div id="results" style="display:none">
+        <h2>Optimerad annons</h2>
+
+        <div class="result-card">
+          <div class="result-header">
+            <span class="result-label">Föreslagen titel</span>
+            <button class="copy-btn" data-target="result-title" title="Kopiera">&#128203;</button>
+          </div>
+          <p id="result-title" class="result-value result-title"></p>
+        </div>
+
+        <div class="result-card">
+          <div class="result-header">
+            <span class="result-label">Föreslagen beskrivning</span>
+            <button class="copy-btn" data-target="result-description" title="Kopiera">&#128203;</button>
+          </div>
+          <p id="result-description" class="result-value"></p>
+        </div>
+
+        <div class="result-card">
+          <span class="result-label">Föreslaget startpris</span>
+          <p id="result-price" class="result-price"></p>
+        </div>
+
+        <div class="result-card">
+          <span class="result-label">Taggar</span>
+          <div id="result-tags" class="tags"></div>
+        </div>
+
+        <div class="result-card">
+          <span class="result-label">Tips</span>
+          <ul id="result-tips" class="tips-list"></ul>
+        </div>
+      </div>
+
+      <footer>
+        <button id="settings-btn" class="btn-link">&#9881; Inställningar</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
